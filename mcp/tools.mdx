@@ -102,7 +102,7 @@ EchoZero exposes **more than 100 MCP tools** plus resources and prompts. The lis
 | `support_chat` | `write:ai` | |
 | `generate_strategy` | `write:ai` | |
 | `toggle_wallet_mode` | `write:wallet` | |
-| `deposit` / `withdraw` | `write:wallet` | |
+| `deposit` / `withdraw` | `write:wallet` | `withdraw` takes an optional `quoteId`, see [Withdraw fees](#withdraw-fees) |
 | `buy_tokens` / `sell_tokens` | `write:wallet` | |
 | `add_virtual_funds` | `write:wallet` | Paper trading |
 | `edit_profile` | `write:agents` | User profile |
@@ -165,3 +165,27 @@ Built-in prompts: `analyze_strategy_performance`, `portfolio_overview`, `token_r
 ## Resources
 
 Read-only `echozero://` URIs are documented on [MCP Resources](/mcp/resources).
+
+## Withdraw fees
+
+A token withdrawal pays its own costs in USDC, inside the same transaction:
+
+- **Network fee**, about $0.01.
+- **Setup fee**, about $0.15, only when the destination wallet has no account for that token yet (it has never held it).
+
+Get a quote first, then pass its `quoteId` to the withdrawal:
+
+```bash
+ez GET "/api/v1/wallet/withdraw/quote?amount=25&toAddress=<solana-address>"
+ez POST /api/v1/wallet/withdraw '{ "amount": 25, "toAddress": "<solana-address>", "quoteId": "<quoteId>" }'
+```
+
+The quote returns `networkFeeUsdc`, `setupFeeUsdc`, `totalFeeUsdc`, `amountReceived`, `feeSource`, `needsDestinationSetup` and a `quoteId` that is valid for 2 minutes. `tokenMint` is optional and defaults to USDC.
+
+- With a valid `quoteId` (same amount, token and destination), you are charged exactly the quoted fees.
+- Without a `quoteId`, a withdrawal to a destination that needs setup is refused. Withdrawals to an existing account still go through, with the network fee taken from the amount.
+- For USDC, the fees come out of the amount sent. For other tokens, the full amount is sent and the fees are taken from your USDC balance.
+- There is no minimum. The amount only has to cover the fees.
+- After the wallet key has been exported, fees are paid in the wallet's own SOL and `feeSource` is `NONE`. A quote made before the export is refused.
+
+Errors (HTTP 400, with the readable text in `error.message`): `WITHDRAWAL_DESTINATION_NOT_READY`, `WITHDRAWAL_QUOTE_EXPIRED`, `WITHDRAWAL_AMOUNT_BELOW_FEES`, `WITHDRAWAL_FEE_USDC_INSUFFICIENT`, `INVALID_ADDRESS`.

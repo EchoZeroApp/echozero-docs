@@ -3,6 +3,10 @@ title: Changelog
 description: Dated API and documentation changes for EchoZero developers.
 ---
 
+## 2026-12-03
+
+- **Withdrawals:** new `GET /api/v1/wallet/withdraw/quote` returns the network fee, any one-time setup fee for a new destination, and the amount received. `POST /api/v1/wallet/withdraw` takes an optional `quoteId`. Fees are paid in USDC inside the withdrawal, and a destination that needs setup is refused without a quote. See [Withdraw fees](/mcp/tools#withdraw-fees)
+
 ## 2026-11-12
 
 - **Listing:** the agent beta stage is removed. `isPublic: true` now asks for a marketplace listing and starts a staff review; `listingStatus` shows the result (`pending-review`, `public`, `rejected`). `listingStatus` can only be changed by staff, and `betaStartDate` is ignored. See [Agent lifecycle](/guides/agent-lifecycle)

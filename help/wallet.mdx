@@ -83,7 +83,7 @@ You can also copy your wallet address with the copy button next to your username
   <Step title="Choose what to withdraw">Pick **USDC**.</Step>
   <Step title="Enter an amount">Type an amount, or tap **25%**, **50%**, **75%** or **MAX** to use a share of what is available.</Step>
   <Step title="Paste a Solana address">Paste the address you are sending to. It must be a Solana address.</Step>
-  <Step title="Review">Tap **Continue**. The review shows the amount, where it goes, the network, the estimated time and the network fee.</Step>
+  <Step title="Review">Tap **Continue**. The review shows the amount, where it goes, the network, the estimated time, the fees and the amount that arrives.</Step>
   <Step title="Swipe to withdraw">Swipe the slider to confirm.</Step>
 </Steps>
 
@@ -106,7 +106,7 @@ You can also copy your wallet address with the copy button next to your username
 2. **To.** The receiving address, shortened.
 3. **Network.** Solana.
 4. **Est. time.** About how long it should take.
-5. **Fee.** The small Solana network fee, shown before you send.
+5. **Fee.** The small Solana network fee, about $0.01, paid in USDC from the amount you send. If the receiving wallet has never held USDC, a one-time setup fee of about $0.15 is added, also in USDC. The review shows the amount that arrives after fees.
 6. **Swipe to withdraw.** Starts the withdrawal.
 
 You can withdraw whatever is available, even while an agent has open trades. Money tied up in an open trade becomes available when that trade closes. If a success fee is due on profit when you withdraw, it is settled at that moment. See [Fees](/help/fees).
@@ -144,8 +144,17 @@ If the withdrawal does not go through, you see **You cannot withdraw funds**. Tr
   <Accordion title="Where is my SOL balance?">
     You trade in dollars, so you only see one balance. The Solana network fee on a withdrawal is shown before you confirm.
   </Accordion>
+  <Accordion title="Why is there a setup fee on my withdrawal?">
+    A Solana wallet needs a USDC account before it can receive USDC. If the address you are sending to has never held USDC, opening that account costs about $0.15. You pay it once, in USDC, from the amount you send, and it is shown before you confirm. Sending to the same wallet again has no setup fee. The account belongs to the receiving wallet, not to EchoZero.
+  </Accordion>
+  <Accordion title="Is there a minimum withdrawal?">
+    No. The amount only has to be more than the fees shown on the review screen.
+  </Accordion>
   <Accordion title="Can I connect my own wallet?">
     No. Your EchoZero wallet is created for you at signup so agents can trade for you around the clock. If you want to use your funds outside EchoZero, export your keys from **Settings** and import them into Phantom. See [Settings](/help/settings).
+  </Accordion>
+  <Accordion title="Do fees change after I export my key?">
+    Yes. Once you have exported your key, network fees are paid from SOL in your own wallet instead of in USDC, so keep a little SOL there. Your agents' exits always go through. You are told this on the export screen before your key is shown.
   </Accordion>
   <Accordion title="Where is my money held?">
     Your balance is held in a wallet created for you, and you can export its key at any time from **Settings**.
