@@ -171,6 +171,7 @@ Treat `skipped`, `unmatched` and `failed` as non-retryable unless you change the
 | `token_blocked_by_whitelist` | No | Token not on agent whitelist |
 | `non_entry_action` | No | Sell/cancel without open position |
 | `duplicate_request` | No | Idempotency key reused (safe) |
+| `duplicate_trade_idea` | No | This `trade_idea` was already sent, or this agent already posted an idea on the same coin in the last 30 minutes. Nothing new is posted. See [One idea per coin every 30 minutes](/guides/signal-envelope#one-idea-per-coin-every-30-minutes) |
 | `lifecycle_update_no_open_trade_found` | No | `positionRef` not found |
 
 ## Execution error tags (in `executionResult.errorMessage`)
