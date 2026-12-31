@@ -1,6 +1,6 @@
 ---
 title: "Settings and security"
-description: "Manage your account, 2FA, keys, subscriptions and notifications, send feedback, log out, or delete your account."
+description: "Manage your account, 2FA, trading permission, subscriptions and notifications, send feedback, log out, or delete your account."
 ---
 
 import RiskNote from "/snippets/help-risk-note.mdx";
@@ -10,7 +10,7 @@ Open **Settings** from the Wallet tab. Everything about your account starts here
 The menu has these rows, top to bottom:
 
 - **General.** Profile image, username, email and language.
-- **Wallet.** Wallet controls, including Export keys.
+- **Trading permission.** Whether EchoZero can trade for you with real money.
 - **Withdraw.** Opens the withdraw flow. See [Wallet](/help/wallet#withdraw-usdc).
 - **Security.** Two-factor authentication and your signed-in devices.
 - **Notification**, **Connections**, **Feedback**, **Subscriptions** and **Log out**.
@@ -38,25 +38,17 @@ Once 2FA is on, you can require it for specific actions: logging in, removing a 
 - **Revoke.** Signs one device out.
 - **Revoke all except current.** Signs out every other device.
 
-## Export your keys
+## Trading permission
 
-Your wallet is yours. You can export your Solana private key at any time and import it into Phantom.
+To trade with real money, you allow EchoZero to act on your account. You can see and change this in **Settings**, then **Trading permission**.
 
-<Steps>
-  <Step title="Open Export keys">Go to **Settings**, then **Wallet** and **Export keys**.</Step>
-  <Step title="Verify it is you">We email you a code. Enter it in the app. It opens a 2-minute window to export your key.</Step>
-  <Step title="Reveal and copy">Tap the box to show your key, then copy it. Tap **CLOSE** when you are done.</Step>
-</Steps>
+- **EchoZero can** place trades, take fees and move money between your own EchoZero accounts.
+- **EchoZero cannot** withdraw to anyone else. Withdrawals always need your approval.
+- **Turning it off.** You can turn it off when you have no open trades and no money with an agent. Your real-money agents stop trading until you allow it again.
 
-- **Safety warning.** Never share your key. Anyone with it can control the wallet.
-- **Reveal note.** Tap the box to show the key, and make sure nobody can see your screen.
-- **The key.** Hidden until you tap it. Copy it to your clipboard.
+## Can I export my private key?
 
-Your wallet can only be recovered using its private key, so keep a copy somewhere only you can reach.
-
-Exporting does not stop your agents from trading. If you then spend from the exported wallet somewhere else, your agents are paused until your balances reconcile, and you are told in the app and by email.
-
-<Warning>Anyone with your private key can take your funds. Never share it.</Warning>
+No. To move your money somewhere else, withdraw it to any Solana address. See [Wallet](/help/wallet#withdraw-usdc).
 
 ## Manage your subscriptions
 
